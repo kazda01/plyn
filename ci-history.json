@@ -1,0 +1,9 @@
+{"updated":"2026-12-28T14:57:49Z",
+"ci":[
+{"id":52319130875,"at":"2026-12-28T14:49:52Z","sha":"4e0d675fd","title":"fix: allow the first video keyframe past the feed-ahead throttle","pr":null,"conclusion":"success","attempt":1,"jobs":{"which gates apply":6,"host unit tests (hostsim)":302,"armv7 cross-build and artifact assertions":427,"host lint + type-checks":326,"host python/shell/C gates":265,"host unit tests (default features)":350,"host harness tests":212,"host checks (NOT a device gate)":3,"cross-build (armv7) + artifact assertions":3}}
+],
+"sim":[],
+"nightly":[],
+"cancelled":{},
+"daily":[],
+"flaky":[]}
