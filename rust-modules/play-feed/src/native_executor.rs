@@ -1672,7 +1672,10 @@ fn feed_stream(
             } else {
                 MAX_FEED_AHEAD_NS + AUDIO_SLACK_NS
             };
-            if pres != PRES_NONE && fp - pres > budget {
+            // Play can race ahead of demux. The clock can't advance until the sink
+            // accepts the first picture, even when its keyframe is beyond the budget.
+            let opening_keyframe = es == 1 && key != 0 && VTOT.load(Ordering::Relaxed) == 0;
+            if pres != PRES_NONE && fp - pres > budget && !opening_keyframe {
                 shared.dg_feed_state.store(4, Ordering::Relaxed); // waiting for a frame
                 break;
             }
