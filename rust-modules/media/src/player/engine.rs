@@ -468,17 +468,20 @@ mod prime_livelock_tests {
     }
 
     #[test]
-    fn only_the_opening_keyframe_can_cross_the_video_feed_limit() {
+    fn late_video_start_gets_one_feed_window_from_the_first_keyframe() {
         let _serial = plx_base::testlock::serial();
         let mt = unsafe { plx_base::task::MainThread::assume() };
-        let (_sink, mut eng) = new_neutral_engine();
+        let (sink, mut eng) = new_neutral_engine();
         plx_play_feed::native_executor::reset_fed_counters();
         eng.prime_play = false; // Play ran before the demuxer found the first keyframe.
         let first = 10_385_000_000;
         push_segment_at(&mut eng, first);
         tick(&mt, &mut eng);
-        assert_eq!(plx_play_feed::native_executor::fed_totals().0, 1);
-        assert!(eng.pending_video.is_some(), "the next frame must still wait for the clock");
+        assert_eq!(plx_play_feed::native_executor::fed_totals().0, 1 + MAX_FEED_AHEAD_NS / V_STEP_NS);
+        assert!(eng.pending_video.is_some(), "frames beyond the window must wait");
+        sink.set_clock_position_ns(first + 500_000_000);
+        tick(&mt, &mut eng);
+        assert_eq!(plx_play_feed::native_executor::fed_totals().0, VIDEO_AUS);
     }
 
     #[test]
