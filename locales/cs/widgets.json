@@ -282,5 +282,14 @@
   "widgets.player.refused_subtitles": "Server Plex nemohl přepnout titulky.",
   "widgets.player.refused_audio": "Server Plex nemohl přepnout zvuk.",
   "widgets.player.refused_quality": "Server Plex nemohl změnit kvalitu videa.",
-  "widgets.player.refused_change": "Server Plex nemohl tuto změnu použít."
+  "widgets.player.refused_change": "Server Plex nemohl tuto změnu použít.",
+  "widgets.player.refused_video_transcoding_off": "Na serveru Plex je vypnuté transkódování videa.",
+  "widgets.player.refused_video_transcoding_limit": "Server Plex dosáhl limitu transkódování videa.",
+  "widgets.menu.quality_transcoding_off_note": "Server Plex má vypnuté transkódování videa. Fungují jen volby „Původní“ a „Automaticky“.",
+  "widgets.tracks.sub_selected_transcoding_off_note": "Server Plex má vypnuté transkódování videa, takže vybrané titulky nelze zobrazit.",
+  "widgets.tracks.sub_remembered_transcoding_off_note": "Server Plex má vypnuté transkódování videa, takže titulky vybrané pro tento seriál nelze zobrazit.",
+  "widgets.reason.stream_limit": "Server Plex už přehrává maximální počet souběžných streamů",
+  "widgets.reason.video_transcoding_limit": "Server Plex už současně transkóduje maximální počet videí",
+  "widgets.reason.video_transcoding_off": "Přehrání tohoto videa vyžaduje transkódování videa, které je na serveru Plex vypnuté",
+  "widgets.reason.video_transcoding_off_help": "Vlastník serveru může v Plexu zapnout transkódování videa v části Nastavení → Transkodér. Zkuste kvalitu „Původní“ nebo jinou verzi."
 }
