@@ -463,8 +463,8 @@ class ReplayFixtures(unittest.TestCase):
         """Actual CLI and actual guard, without executing any outbound operation."""
         source = os.path.join(self.FIXTURES, 'v13-owned-input-content')
         expected = {
-            'manifest.json': '0da8c0fe38f6df5b29ea7d0f2c2dd922dd7ea39a6b74b6c88c4f035d49dcefc2',
-            'rec-0000.jsonl': '2cc1408d932e129d57dac35f0828cbcf9a4b0e117039a95d07d97d3652a7de39',
+            'manifest.json': 'c9e4f084433e910fab0513ec13865821b6bd5ac0c5c623e3c82fedc5e6248852',
+            'rec-0000.jsonl': '11514273e252b139f14289b701e70d29aabe4814add55200551281b3ab18ca3c',
         }
         for name, digest in expected.items():
             with open(os.path.join(source, name), 'rb') as f:
@@ -10110,6 +10110,21 @@ impl PersonOwnerGateFixture {
         self.assertIn(base + "alias.rs:1", out)
 
     @_grades("globals")
+    def test_globals_ledger_sees_the_video_remux_only_reader(self):
+        """`serverinfo::video_remux_only_of` reads process-global server facts: a machine takes it as a snapshot value."""
+        r = self._plant_many({
+            "_check_deps_remux_only_direct.rs": "fn read() { plx_plex::plex::serverinfo::video_remux_only_of(sid); }\n",
+            "_check_deps_remux_only_bare.rs": "use plx_plex::plex::serverinfo::video_remux_only_of;\nfn read() { video_remux_only_of(sid); }\n",
+            "_check_deps_remux_only_alias.rs": "use plx_plex::plex::serverinfo::video_remux_only_of as hidden;\nfn read() { hidden(sid); }\n",
+        }, "screens")
+        out = r.stdout + r.stderr
+        self.assertNotEqual(r.returncode, 0, out)
+        base = "rust-modules/screens/src/_check_deps_remux_only_"
+        self.assertIn(base + "direct.rs::read::", out)
+        self.assertIn(base + "bare.rs::read::video_remux_only_of", out)
+        self.assertIn(base + "alias.rs:1", out)
+
+    @_grades("globals")
     def test_globals_ledger_sees_the_registry_readers_the_old_closed_list_missed(self):
         """RED: the server registry's roster readers (`server_ids`, `server_roster_gen`, `server_facts_gen`,
         `server_probe_result`), the session cache's two readers (`session::peek_settled`, `session::current_gen`)
@@ -11682,8 +11697,8 @@ class FpsMock(unittest.TestCase):
                                  "home-recent-paging-held-remote-wan", "home-hint", "home-cw-row-walk",
                                  *self.PAGING_SURFACES,
                                  "library-shelves-deep", "library-burst", "library-hold",
-                                 "library-recommended",
-                                 "hero-pong", "grid-pong", "home-idle", "item-menu", "library-scroll",
+                                 "library-recommended", "library-recommended-idle",
+                                 "hero-pong", "grid-pong", "home-idle", "home-deck-fade-idle", "item-menu", "library-scroll",
                                  "library-idle", "collection-page", "person-page", "search-type",
                                  "show-detail", "home-hold", "collection-hold", "home-tap",
                                  "collection-tap", "watchlist-idle", "catalog-idle",
