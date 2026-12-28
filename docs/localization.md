@@ -121,7 +121,11 @@ Use the grammatical form that follows a day number (for Polish, `12 marca`, not 
 3. Append the tag to `LANGUAGE_ENUM` in `tools/plxnative-rec` so the replay validator accepts the new preference.
    Add launcher metadata, `pkg/resources/<tag>/appinfo.json`, and verify every character in the
    bundled text faces, including the CJK fallback (the build tests do).
-4. Run `make test-crate C=plx_os T=catalog`. A directory with no registry entry, an entry with
+4. Add a long chapter title in the new language to `LONG_TITLES` in `tools/hud_preview.py`.
+5. If you changed `os/src/i18n/mod.rs`, review the diff to confirm the generated enum template
+   and include namespace are unchanged. Add the source hash to `I18N_SOURCES` in `ci/readonly_generated.py`,
+   record the review, and update `ci/proofs/platform-generated-enums.json` and `CERTIFICATE_SHA256`.
+6. Run `make test-crate C=plx_os T=catalog`. A directory with no registry entry, an entry with
    no directory, a missing or extra key, a missing or never-selected plural form and a wrapped
    translation are build errors that name the file and key, all listed at once.
 
